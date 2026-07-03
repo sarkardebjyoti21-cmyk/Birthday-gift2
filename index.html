@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cousin</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd6e8,#e9d5ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:100%;
+    max-width:600px;
+    border-radius:25px;
+    padding:30px 22px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff2e88;
+    font-size:clamp(2rem,6vw,3.2rem);
+}
+
+.subtitle{
+    color:#7c3aed;
+    margin-top:8px;
+    font-size:1.2rem;
+}
+
+.icons{
+    font-size:3rem;
+    margin:20px 0;
+}
+
+p{
+    color:#444;
+    line-height:1.8;
+    font-size:1.05rem;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    background:#ff2e88;
+    color:white;
+    padding:14px 25px;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.06);
+}
+
+.rainbow-text{
+    margin-top:25px;
+    font-size:clamp(1.2rem,5vw,2rem);
+    font-weight:bold;
+    display:none;
+    animation:rainbow 2s infinite;
+}
+
+@keyframes rainbow{
+    0%{color:red;}
+    16%{color:orange;}
+    32%{color:yellow;}
+    48%{color:green;}
+    64%{color:blue;}
+    80%{color:indigo;}
+    100%{color:violet;}
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-20px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎂 Happy Birthday! 🎂</h1>
+    <div class="subtitle">To My Amazing Cousin ❤️</div>
+
+    <div class="icons">🍰 🎁 🎈</div>
+
+    <p>
+        Happy Birthday to one of the sweetest people in my life!
+        Growing up with you has given me so many fun memories, laughs, and inside jokes.
+        Thanks for being so caring, funny, and awesome.
+        I hope this year brings you happiness, success, and everything you wish for.
+        Stay happy and keep smiling always! 💖
+    </p>
+
+    <button id="celebrateBtn" onclick="celebrate()">Celebrate 🎉</button>
+    <div id="birthdayMessage" class="rainbow-text">
+        🎉 HAPPY BIRTHDAY SONAI DIDI 🎂
+    </div>
+</div>
+
+<script>
+function confetti(){
+    const c=document.createElement("div");
+    c.classList.add("confetti");
+
+    c.style.left=Math.random()*window.innerWidth+"px";
+    c.style.backgroundColor=
+        ["#ff2e88","#facc15","#3b82f6","#22c55e","#a855f7"][Math.floor(Math.random()*5)];
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+}
+
+function celebrate(){
+    document.getElementById("celebrateBtn").style.display="none";
+    document.getElementById("birthdayMessage").style.display="block";
+
+    for(let i=0;i<180;i++){
+        setTimeout(confetti,i*15);
+    }
+}
+
+setInterval(confetti,400);
+</script>
+
+</body>
+</html>
